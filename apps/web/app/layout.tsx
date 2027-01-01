@@ -3,20 +3,10 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { TRPCProvider } from "@/lib/trpc/Provider";
 import { Analytics } from "@vercel/analytics/next";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_APP_URL ??
-  process.env.BETTER_AUTH_URL ??
-  (process.env.NODE_ENV === "production"
-    ? "https://fynt.in"
-    : "http://localhost:3000");
-const normalizedSiteUrl = siteUrl.replace(/\/+$/, "");
 const socialImagePath = "/og/fynt-og.webp";
-const socialImageUrl = `${normalizedSiteUrl}${socialImagePath}`;
-
-const siteTitle = "Fynt | AI Workflow Automation Platform for Modern Teams";
-const siteDescription =
-  "Build, run, and monitor AI-powered workflows that connect your apps, trigger actions, and keep operations moving with templates you can launch in minutes.";
+const socialImageUrl = `${SITE_URL}${socialImagePath}`;
 
 const editorialNew = localFont({
   src: "../public/pp-editorial-new-regular.otf",
@@ -24,20 +14,16 @@ const editorialNew = localFont({
   display: "swap",
 });
 export const metadata: Metadata = {
-  metadataBase: new URL(normalizedSiteUrl),
-  title: siteTitle,
-  description: siteDescription,
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   icons: {
     icon: { url: "/icon.svg", type: "image/svg+xml" },
   },
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
-    title: siteTitle,
-    description: siteDescription,
-    url: "/",
-    siteName: "Fynt",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
     type: "website",
     images: [
       {
@@ -51,8 +37,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     site: "@Abhinavstwt",
     creator: "@Abhinavstwt",
     images: [socialImageUrl],

@@ -1,8 +1,17 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
-  title: "Terms of Service - Fynt",
+  title: "Terms of Service | Fynt",
   description: "Fynt Terms of Service",
+  alternates: {
+    canonical: absoluteUrl("/terms"),
+  },
+  openGraph: {
+    title: "Terms of Service | Fynt",
+    description: "Fynt Terms of Service",
+    url: absoluteUrl("/terms"),
+  },
 };
 export default function TermsOfService() {
   return (

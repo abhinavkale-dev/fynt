@@ -1,4 +1,14 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Page not found | Fynt",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
 export default function NotFound() {
   return (
     <main className="min-h-screen bg-[#151515] text-[#F7F8F8] flex items-center justify-center px-6 py-12">
