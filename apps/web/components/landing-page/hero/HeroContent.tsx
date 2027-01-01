@@ -49,14 +49,17 @@ export function HeroContent({ stars }: { stars?: string | null }) {
                 </span>
               </a>
             </div>
-            <h1 className="font-serif text-2xl sm:text-2xl md:text-[26px] lg:text-[40px] xl:text-[45px] min-[97.5rem]:text-[50px] leading-tight lg:leading-[1.08] tracking-tight text-white mb-6 md:mb-8">
+            <h1 className="font-serif text-2xl sm:text-2xl md:text-[26px] lg:text-[40px] xl:text-[45px] min-[97.5rem]:text-[50px] leading-tight lg:leading-[1.08] tracking-tight text-white mb-3 md:mb-4">
+              Open-source, self-hostable workflow automation
+            </h1>
+            <p className="font-serif text-2xl sm:text-2xl md:text-[26px] lg:text-[40px] xl:text-[45px] min-[97.5rem]:text-[50px] leading-tight lg:leading-[1.08] tracking-tight text-white mb-6 md:mb-8">
               <span className="block 2xl:whitespace-nowrap">
                 Your workflows aren&apos;t linear.
               </span>
               <span className="block 2xl:whitespace-nowrap">
                 Your engine shouldn&apos;t be either.
               </span>
-            </h1>
+            </p>
 
             <p className="max-w-xl 2xl:max-w-2xl mx-auto md:mx-0 text-sm lg:text-[17px] xl:text-[14px] 2xl:text-[18px] min-[97.5rem]:text-[18px] text-[#A1A1AA] mb-10 md:mb-10 leading-relaxed font-sans">
               A graph-based workflow engine with node-level retries,

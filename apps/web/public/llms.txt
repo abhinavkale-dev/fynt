@@ -1,0 +1,31 @@
+# Fynt
+
+> Open-source workflow automation platform. Build, run, and monitor multi-step automations with a visual node editor.
+
+Fynt is a self-hostable workflow automation platform. You drag nodes onto a canvas, wire them together, and let the engine execute them. Runs are distributed through a job queue, streamed live to the browser over WebSockets, and credentials are encrypted at rest.
+
+## Key pages
+
+- [Home](https://fynt.in): Product overview for Fynt
+- [Privacy Policy](https://fynt.in/privacy): How Fynt collects, uses, and protects personal data
+- [Terms of Service](https://fynt.in/terms): Terms for using the Fynt platform
+
+## What you can build
+
+- AI pipelines that chain OpenAI, Anthropic, and Gemini calls
+- GitHub webhooks that post summaries to Slack or Discord
+- Scheduled data syncs between Notion, HTTP APIs, and your database
+- Multi-step conditional automations with branching and filtering
+
+## Node types
+
+- Triggers: Manual, Webhook, Cron
+- AI: OpenAI, Anthropic, Gemini
+- Integrations: HTTP Request, GitHub, Notion, Slack, Discord
+- Logic: Condition, Filter
+- Utilities: Transform, Delay, Log
+
+## Source
+
+- GitHub: https://github.com/abhinavkale-dev/fynt
+- License: MIT, with additional brand-name restrictions in the repository LICENSE

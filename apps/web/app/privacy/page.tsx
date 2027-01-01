@@ -1,8 +1,17 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
-  title: "Privacy Policy - Fynt",
+  title: "Privacy Policy | Fynt",
   description: "Fynt Privacy Policy",
+  alternates: {
+    canonical: absoluteUrl("/privacy"),
+  },
+  openGraph: {
+    title: "Privacy Policy | Fynt",
+    description: "Fynt Privacy Policy",
+    url: absoluteUrl("/privacy"),
+  },
 };
 export default function PrivacyPolicy() {
   return (

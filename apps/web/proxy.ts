@@ -19,16 +19,27 @@ function applySecurityHeaders(response: NextResponse): NextResponse {
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isPublicFileRequest = /\.[^/]+$/.test(pathname);
-  if (
-    isPublicFileRequest ||
+  const isPublicPath =
     pathname === "/" ||
+    pathname === "/privacy" ||
+    pathname === "/terms" ||
+    pathname === "/llms.txt" ||
+    pathname === "/sitemap.xml" ||
+    pathname === "/robots.txt" ||
     pathname.startsWith("/signin") ||
     pathname.startsWith("/signup") ||
     pathname.startsWith("/api/auth") ||
     pathname.startsWith("/api/webhooks") ||
     pathname.startsWith("/_next") ||
-    pathname.startsWith("/favicon")
-  ) {
+    pathname.startsWith("/favicon");
+  if (isPublicFileRequest || isPublicPath) {
+    return applySecurityHeaders(NextResponse.next());
+  }
+  const isPrivatePath =
+    pathname === "/home" ||
+    pathname.startsWith("/home/") ||
+    pathname.startsWith("/api/");
+  if (!isPrivatePath) {
     return applySecurityHeaders(NextResponse.next());
   }
   const session = await auth.api.getSession({
@@ -43,6 +54,6 @@ export async function proxy(request: NextRequest) {
 }
 export const config = {
   matcher: [
-    "/((?!api/auth|api/webhooks|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*\\..*).*)",
+    "/((?!api/auth|api/webhooks|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|llms.txt|.*\\..*).*)",
   ],
 };
